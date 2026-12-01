@@ -54,5 +54,19 @@ async function register(req, res) {
         }
 
         const penulis = await Penulis.findOne({
-            where: { email }
+        where: { email }
         });
+
+        if (!penulis) {
+            return res.status(401).json({
+        message: "Email atau password salah."
+        });
+    }
+
+    const validPassword = await bcrypt.compare(password, penulis.password);
+
+    if (!validPassword) {
+        return res.status(401).json({
+        message: "Email atau password salah."
+    });
+}
